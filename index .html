@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WALROC - Product Verification</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #eef5ef;
+      color: #222222;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+    .page-wrapper {
+      width: 100%;
+      max-width: 480px;
+      background-color: #f3f9f3;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Top Brand Area matching WALROC logo */
+    .brand-header {
+      background: linear-gradient(180deg, #ffffff 0%, #ebf6ec 100%);
+      text-align: center;
+      padding: 26px 16px 20px;
+    }
+    .brand-logo {
+      font-family: "Arial Black", "Impact", sans-serif;
+      font-size: 3.4rem;
+      font-weight: 900;
+      font-style: italic;
+      color: #0095df;
+      letter-spacing: -1px;
+      line-height: 0.92;
+      display: inline-block;
+      transform: scaleY(1.08) skewX(-4deg);
+    }
+    .brand-tagline {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      font-style: italic;
+      color: #0095df;
+      letter-spacing: 1.2px;
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    /* White Genuine Card */
+    .status-banner {
+      background-color: #ffffff;
+      text-align: center;
+      padding: 20px 16px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+      position: relative;
+      z-index: 2;
+    }
+    .status-title {
+      color: #3f9142;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .tick-badge {
+      background-color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+    }
+    .tick-icon {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+    .product-no {
+      color: #4a554c;
+      font-size: 0.95rem;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+    }
+
+    /* Product Details Section */
+    .details-section {
+      background: linear-gradient(180deg, #f1f8f1 0%, #f7fbf7 100%);
+      padding: 22px 22px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .section-heading {
+      color: #3f9142;
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .details-table {
+      width: 100%;
+      margin-bottom: 18px;
+    }
+    .detail-row {
+      display: flex;
+      align-items: baseline;
+      padding: 5px 0;
+      font-size: 0.96rem;
+    }
+    .detail-label {
+      width: 46%;
+      color: #2b2b2b;
+      font-weight: 400;
+    }
+    .detail-value {
+      width: 54%;
+      color: #1a1a1a;
+      font-weight: 400;
+    }
+
+    /* Square Product Image Box (Left-to-Right Sliding) */
+    .carousel-box {
+      width: 196px;
+      height: 196px;
+      background-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+      overflow: hidden;
+      margin: 4px 0 18px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .carousel-track {
+      display: flex;
+      width: 400%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .slide-item {
+      width: 25%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .slide-item img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+    }
+
+    /* Product Label in Light Black */
+    .feature-caption {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: #333333;
+      text-align: center;
+      margin-bottom: 12px;
+      min-height: 22px;
+    }
+
+    /* 4 Pagination Dots */
+    .dots {
+      display: flex;
+      gap: 11px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #1f4d26;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+    .dot.active {
+      background-color: #6cc070;
+      transform: scale(1.15);
+    }
+
+    /* More Products Link */
+    .more-link {
+      color: #0b3b60;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      margin-bottom: 20px;
+    }
+    .more-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Bottom-Right Disclaimer */
+    .disclaimer {
+      text-align: right;
+      font-size: 0.68rem;
+      color: #666666;
+      padding: 8px 12px 10px;
+      background-color: #f7fbf7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <!-- Brand Header -->
+    <header class="brand-header">
+      <div class="brand-logo">WALROC</div>
+      <div class="brand-tagline">A GYPSUM CHANNEL PRODUCTS</div>
+    </header>
+
+    <!-- Genuine Card -->
+    <section class="status-banner">
+      <div class="status-title">
+        <span>Genuine!</span>
+        <span class="tick-badge">
+          <svg class="tick-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Verified">
+            <path d="M4.5 12.8L9.5 17.8L19.5 6.8" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+      <div class="product-no">Product No : WA00L0109C</div>
+    </section>
+
+    <!-- Product Details & Sliding Showcase -->
+    <main class="details-section">
+      <h2 class="section-heading">Product Details</h2>
+
+      <div class="details-table">
+        <div class="detail-row">
+          <div class="detail-label">Company Name</div>
+          <div class="detail-value">SK ENTERPRISES</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Product name</div>
+          <div class="detail-value">WALROC</div>
+        </div>
+      </div>
+
+      <!-- Your 4 JPG Images Only -->
+      <div class="carousel-box" id="carouselBox" title="Tap or swipe for next product">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="slide-item"><img src="slide1.jpg" alt="INTERMEDIATE" /></div>
+          <div class="slide-item"><img src="slide2.jpg" alt="CEILING SECTION" /></div>
+          <div class="slide-item"><img src="slide3.jpg" alt="L-ANGLE" /></div>
+          <div class="slide-item"><img src="slide4.jpg" alt="PARAMETER" /></div>
+        </div>
+      </div>
+
+      <!-- Light Black Product Name Only -->
+      <div class="feature-caption" id="slideCaption">INTERMEDIATE</div>
+
+      <!-- 4 Dots -->
+      <div class="dots" id="dotsContainer">
+        <span class="dot active" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+        <span class="dot" onclick="goToSlide(3)"></span>
+      </div>
+
+      <a href="#more" class="more-link" onclick="nextSlide(); return false;">More Products</a>
+    </main>
+
+    <footer class="disclaimer">
+      Images shown are for illustration purposes
+    </footer>
+  </div>
+
+  <script>
+    const captions = [
+      "INTERMEDIATE",
+      "CEILING SECTION",
+      "L-ANGLE",
+      "PARAMETER"
+    ];
+
+    let currentIndex = 0;
+    const track = document.getElementById("carouselTrack");
+    const slideCaption = document.getElementById("slideCaption");
+    const dots = document.querySelectorAll(".dot");
+    const carouselBox = document.getElementById("carouselBox");
+
+    function goToSlide(index) {
+      currentIndex = index;
+      track.style.transform = `translateX(-${currentIndex * 25}%)`;
+      slideCaption.textContent = captions[currentIndex];
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentIndex);
+      });
+    }
+
+    function nextSlide() {
+      const next = (currentIndex + 1) % captions.length;
+      goToSlide(next);
+    }
+
+    function prevSlide() {
+      const prev = (currentIndex - 1 + captions.length) % captions.length;
+      goToSlide(prev);
+    }
+
+    // Auto-slide every 3 seconds
+    let autoSlide = setInterval(nextSlide, 3000);
+
+    function resetTimer() {
+      clearInterval(autoSlide);
+      autoSlide = setInterval(nextSlide, 3000);
+    }
+
+    // Tap image box to advance
+    carouselBox.addEventListener("click", () => {
+      nextSlide();
+      resetTimer();
+    });
+
+    // Touch swipe left/right support
+    let touchStartX = 0;
+    carouselBox.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    carouselBox.addEventListener("touchend", (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      if (touchStartX - touchEndX > 40) {
+        nextSlide();
+        resetTimer();
+      } else if (touchEndX - touchStartX > 40) {
+        prevSlide();
+        resetTimer();
+      }
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
